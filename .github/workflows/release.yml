@@ -34,9 +34,16 @@ jobs:
               | sed 's/#define APP_RELEASE_NOTES "//;s/\\n/\n/g' | tr -d '\r'
             echo EOF
           } >> $GITHUB_OUTPUT
+        
+      - name: Install curl
+        run: vcpkg install curl:x64-windows-static-md
 
       - name: Configure CMake
-        run: cmake -B ${{github.workspace}}/build -DCMAKE_BUILD_TYPE=${{env.BUILD_TYPE}}
+        run: >
+          cmake -B ${{github.workspace}}/build
+          -DCMAKE_BUILD_TYPE=${{env.BUILD_TYPE}}
+          -DCMAKE_TOOLCHAIN_FILE="${{env.VCPKG_INSTALLATION_ROOT}}/scripts/buildsystems/vcpkg.cmake"
+          -DVCPKG_TARGET_TRIPLET=x64-windows-static-md
 
       - name: Build
         run: cmake --build ${{github.workspace}}/build --config ${{env.BUILD_TYPE}}
