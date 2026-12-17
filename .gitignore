@@ -7,6 +7,8 @@ CMakeFiles/
 cmake_install.cmake
 build-win/
 build-linux/
+build-portable/
+dist/
 
 # VS Code
 .vscode/
