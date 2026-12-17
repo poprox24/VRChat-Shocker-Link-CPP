@@ -2,7 +2,7 @@ name: Build and Release
 
 on:
   push:
-    branches: ["none"] #I'm poor
+    branches: ["main"]
     paths-ignore:
       - "README.md"
       - "**.md"
