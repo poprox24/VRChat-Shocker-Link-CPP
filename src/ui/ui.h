@@ -2419,20 +2419,16 @@ inline void runUI(Settings& settings, ShockerHub& hub,
 
       // Cooldown
       ImGui::SeparatorText("Cooldown");
-      ImGui::SetNextItemWidth(-1);
       ImGui::SliderInt("Base (s)##cd", &stgBaseCooldown, 1, 15);
       ImGui::SetItemTooltip(
           "Starting cooldown after each shock.\nFormula: base + factor * "
           "recent_shocks");
-      ImGui::SetNextItemWidth(-1);
       ImGui::SliderInt("Max (s)##cdm", &stgMaxCooldown, 1, 30);
       ImGui::SetItemTooltip("Cooldown is capped at this value.");
-      ImGui::SetNextItemWidth(-1);
       ImGui::SliderFloat("Factor##cdf", &stgCooldownFactor, 0.f, 2.f, "%.2f");
       ImGui::SetItemTooltip(
           "Added to cooldown per shock in the window.\nHigher = longer "
           "cooldown after bursts.");
-      ImGui::SetNextItemWidth(-1);
       ImGui::SliderInt("Window (s)##cdw", &stgCooldownWindow, 5, 120);
       ImGui::SetItemTooltip(
           "How far back to count shocks. Older shocks are ignored.");
@@ -2500,12 +2496,9 @@ inline void runUI(Settings& settings, ShockerHub& hub,
 
       // Style
       ImGui::SeparatorText("Style");
-      ImGui::SetNextItemWidth(-1);
       ImGui::SliderInt("Preset Slots*##s", &stgPresetCount, 1, 8);
-      ImGui::SetNextItemWidth(-1);
       ImGui::SliderFloat("Marker Size##s", &settings.touchMarkerSize, 50.f,
                          300.f, "%.0f");
-      ImGui::SetNextItemWidth(-1);
       ImGui::SliderFloat("Curve Width##s", &settings.lineWidth, 1.f, 6.f,
                          "%.1f");
       ImGui::Spacing();
