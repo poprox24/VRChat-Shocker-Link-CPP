@@ -34,9 +34,6 @@ jobs:
               | sed 's/#define APP_RELEASE_NOTES "//;s/\\n/\n/g' | tr -d '\r'
             echo EOF
           } >> $GITHUB_OUTPUT
-        
-      - name: Install curl
-        run: vcpkg install curl:x64-windows-static-md
 
       - name: Configure CMake
         run: >
